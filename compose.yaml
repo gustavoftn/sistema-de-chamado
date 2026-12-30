@@ -1,0 +1,14 @@
+# Demonstração local: roda em modo de desenvolvimento, que é o que cria os usuários de teste.
+services:
+  helpdesk:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080" # Só esta máquina acessa.
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Jwt__Chave: ${JWT_CHAVE:?Crie um arquivo .env com JWT_CHAVE (32 caracteres ou mais)}
+    volumes:
+      - dados:/dados
+
+volumes:
+  dados:
